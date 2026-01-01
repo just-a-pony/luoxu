@@ -20,8 +20,8 @@ class BaseHandler:
 
   async def get(self, request):
     origin = request.headers.get('Origin')
-    if origin and origin not in request.config_dict['origins']:
-      raise web.HTTPBadRequest
+    #if origin and origin not in request.config_dict['origins']:
+    #  raise web.HTTPBadRequest
 
     st = time.time()
     res = await self._get(request)

@@ -12,7 +12,7 @@ from wordcloud import WordCloud
 logger = logging.getLogger('luoxu_plugins.wordcloud')
 
 CUTWORDS_EXE = 'luoxu-cutwords'
-FONT = '/usr/share/fonts/adobe-source-han-sans/SourceHanSansCN-Normal.otf'
+FONT = '/home/luoxu/SourceHanSansSC-Normal.otf'
 TIMEZONE = datetime.timezone(datetime.timedelta(hours=8))
 DBSTRING: str
 
@@ -66,10 +66,8 @@ async def generate_wordcloud(chat_id, chat_title, target_user, endtime, reply):
 
   stream.seek(0)
   await reply(
-    f'落絮词云为您生成消息词云\n'
     f'{chat_title} 群组 {utils.get_display_name(target_user)}\n'
-    f'从 {endtime:%Y-%m-%d %H:%M:%S}\n'
-    f'到 {st:%Y-%m-%d %H:%M:%S}\n'
+    f'从 {endtime:%Y-%m-%d} 到 {st:%Y-%m-%d} '
     f'共 {total_messages} 条消息',
     file = (stream if words else None),
   )
@@ -80,14 +78,7 @@ async def send_help(event):
   help_message = await event.reply(
     '发送 /luoxucloud + 天数，查看自己的消息词云。\n'
     '回复 /luoxucloud + 天数，查看别人的消息词云。\n'
-    '发送 /luoxucloud + 天数 + full，查看所有人的消息词云。\n'
-    '\n'
-    '天数必须是 float 类型。\n'
-    '数字较大时，生成可能需要较长时间，请耐心等待。\n'
-    '\n'
-    '例如： /luoxucloud 7\n'
-    '\n'
-    '项目源码： https://github.com/lilydjwg/luoxu/tree/master/luoxu_plugins/wordcloud',
+    '发送 /luoxucloud + 天数 + full，查看所有人的消息词云。\n',
     link_preview = False,
   )
 
